@@ -1,0 +1,70 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *, [data-theme="dark"], [data-theme="dark"] *));
+
+:root,
+.light,
+[data-theme="light"] {
+  --page-bg: #f5f7fa;
+  --page-text: #4a5568;
+  --hero-accent: #3730a3;
+  --hero-subtext: #64748b;
+  --bg-pill: #e0e7ff;
+  --bg-pill-opacity: 0.55;
+  --background: #f5f7fa;
+  --foreground: #4a5568;
+}
+
+.dark,
+[data-theme="dark"] {
+  --page-bg: #05070a;
+  --page-text: #ffffff;
+  --hero-accent: #ffffff;
+  --hero-subtext: #94a3b8;
+  --bg-pill: #111827;
+  --bg-pill-opacity: 1;
+  --background: #05070a;
+  --foreground: #ffffff;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-plus-jakarta);
+}
+
+body {
+  background: var(--page-bg);
+  color: var(--page-text);
+  font-family: var(--font-plus-jakarta), system-ui, sans-serif;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.theme-bg-light {
+  display: block;
+}
+
+.theme-bg-dark {
+  display: none;
+}
+
+[data-theme="dark"] .theme-bg-light,
+.dark .theme-bg-light {
+  display: none;
+}
+
+[data-theme="dark"] .theme-bg-dark,
+.dark .theme-bg-dark {
+  display: block;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
